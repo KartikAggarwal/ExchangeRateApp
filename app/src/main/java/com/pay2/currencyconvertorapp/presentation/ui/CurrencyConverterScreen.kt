@@ -1,3 +1,4 @@
+/*
 package com.pay2.currencyconvertorapp.presentation.ui
 
 import androidx.compose.foundation.clickable
@@ -21,9 +22,11 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 
+*/
 /**
  * Composable function to draw search card layout and Converted amount list.
- */
+ *//*
+
 @Composable
 fun CurrencyConverterScreen(
     modifier: Modifier = Modifier,
@@ -74,9 +77,11 @@ fun CurrencyConverterScreen(
 }
 
 
+*/
 /**
  * Composable function to draw card with search field and dropdown
- */
+ *//*
+
 @Composable
 fun SearchCard(conversionViewModel: ConversionViewModel) {
     var amount by remember { mutableStateOf("") }
@@ -134,9 +139,11 @@ fun SearchCard(conversionViewModel: ConversionViewModel) {
 }
 
 
+*/
 /**
  * composable function to draw currency dropdown
- */
+ *//*
+
 @Composable
 fun CurrencyDropdown(
     conversionViewModel: ConversionViewModel,
@@ -190,3 +197,4 @@ fun CurrencyDropdown(
         }
     }
 }
+*/
