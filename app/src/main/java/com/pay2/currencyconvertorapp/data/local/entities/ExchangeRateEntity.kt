@@ -2,7 +2,7 @@ package com.pay2.currencyconvertorapp.data.local.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.pay2.currencyconvertorapp.domain.model.ConversionResponse
+import com.pay2.currencyconvertorapp.domain.model.ExchangeRate
 
 /**
  * Database Entity class to hold/persist local data
@@ -13,8 +13,8 @@ data class ExchangeRateEntity(
     val rate: Double
 )
 
-fun ExchangeRateEntity.toDomain(): ConversionResponse {
-    return ConversionResponse(
+fun ExchangeRateEntity.toDomain(): ExchangeRate {
+    return ExchangeRate(
         currencyCode = currencyCode,
         rate = rate
     )

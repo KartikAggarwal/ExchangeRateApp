@@ -53,12 +53,7 @@ android {
     }
 }
 
-tasks.withType<com.android.build.gradle.internal.tasks.CheckAarMetadataTask>().configureEach {
-    enabled = false
-}
-
 dependencies {
-    implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

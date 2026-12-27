@@ -3,7 +3,6 @@ package com.pay2.currencyconvertorapp.presentation.ui
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -15,12 +14,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.pay2.currencyconvertorapp.domain.model.ConversionResponse
+import com.pay2.currencyconvertorapp.domain.model.ExchangeRate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CurrencyDropdown(
-    currencies: List<ConversionResponse>,
+    currencies: List<ExchangeRate>,
     selectedCurrency: String,
     onCurrencySelected: (String) -> Unit,
     modifier: Modifier = Modifier

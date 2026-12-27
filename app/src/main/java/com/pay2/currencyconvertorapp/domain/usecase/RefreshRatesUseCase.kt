@@ -1,7 +1,7 @@
 package com.pay2.currencyconvertorapp.domain.usecase
 
 import com.pay2.currencyconvertorapp.domain.CurrencyRateRepo
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 class RefreshRatesUseCase @Inject constructor(
@@ -33,5 +33,9 @@ class RefreshRatesUseCase @Inject constructor(
                 )
             )
         }
+    }
+
+    suspend fun getNextRefreshDelay(): Long {
+        return repository.getNextRefreshDelay()
     }
 }

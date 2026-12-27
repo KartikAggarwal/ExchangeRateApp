@@ -9,5 +9,5 @@ data class ExchangeRateMetadataEntity(
     @PrimaryKey val id: Int = 1,
     val baseCurrency: String = "USD",
     val lastSuccessfulFetchAt: Long? = null,
-    //val lastFetchAttemptAt: Long? = null
+    val lastFetchAttemptAt: Long? = null
 )

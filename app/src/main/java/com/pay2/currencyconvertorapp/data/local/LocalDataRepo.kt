@@ -12,7 +12,7 @@ interface LocalDataRepo {
 
     suspend fun getMetadata(): ExchangeRateMetadataEntity?
 
-    suspend fun updateFetchAttempt(timestamp: Long)
+    //suspend fun updateFetchAttempt(timestamp: Long)
 
     suspend fun syncRates(
         rates: List<ExchangeRateEntity>,

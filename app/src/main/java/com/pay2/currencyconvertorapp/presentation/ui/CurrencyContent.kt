@@ -42,6 +42,10 @@ fun CurrencyContent(
                 value = state.amount,
                 onValueChange = onAmountChanged,
                 label = { Text("Amount") },
+                isError = state.amountError != null,
+                supportingText = state.amountError?.let { error ->
+                    { Text(text = error, color = MaterialTheme.colorScheme.error) }
+                },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal

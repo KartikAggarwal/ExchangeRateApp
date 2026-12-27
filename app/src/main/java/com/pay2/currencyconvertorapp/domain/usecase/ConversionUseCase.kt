@@ -1,14 +1,17 @@
 package com.pay2.currencyconvertorapp.domain.usecase
 
-import com.pay2.currencyconvertorapp.domain.model.ConversionResponse
+import com.pay2.currencyconvertorapp.domain.model.ConvertedAmount
+import com.pay2.currencyconvertorapp.domain.model.ExchangeRate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class ConversionUseCase @Inject constructor() {
-    operator fun invoke(
+    suspend operator fun invoke(
         amount: Double,
         selectedCurrency: String,
-        currencies: List<ConversionResponse>
-    ): List<ConversionResponse> {
+        currencies: List<ExchangeRate>
+    ): List<ConvertedAmount> = withContext(Dispatchers.Default) {
 
         require(amount.isFinite() && amount >= 0) {
             "Invalid amount"
@@ -16,18 +19,17 @@ class ConversionUseCase @Inject constructor() {
 
         val sourceRate = currencies.firstOrNull {
             it.currencyCode == selectedCurrency
-        }?.rate ?: return emptyList()
+        }?.rate ?: return@withContext emptyList()
 
         require(sourceRate.isFinite() && sourceRate > 0) {
             "Invalid exchange rate"
         }
 
         val baseAmount = amount / sourceRate
-        return currencies.map { currency ->
-            ConversionResponse(
+        currencies.map { currency ->
+            ConvertedAmount(
                 currencyCode = currency.currencyCode,
-                //currencyName = currency.name,
-                rate = baseAmount * currency.rate
+                amount = baseAmount * currency.rate
             )
         }
     }

@@ -10,7 +10,7 @@ import com.pay2.currencyconvertorapp.data.local.entities.ExchangeRateMetadataEnt
 /**
  * Application Database class
  */
-@Database(entities = [ExchangeRateEntity::class, ExchangeRateMetadataEntity::class], version = 2)
+@Database(entities = [ExchangeRateEntity::class, ExchangeRateMetadataEntity::class], version = 1)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun exchangeRateDao(): ExchangeRateDao
     abstract fun exchangeRateMetaDao(): ExchangeRateMetaDataDao

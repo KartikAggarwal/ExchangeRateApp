@@ -19,17 +19,6 @@ class LocalDataRepoImpl @Inject constructor(
 
     override suspend fun getMetadata(): ExchangeRateMetadataEntity? = metaDataDao.getMetadata()
 
-    override suspend fun updateFetchAttempt(timestamp: Long) {
-        appDatabase.withTransaction {
-            val metadata = metaDataDao.getMetadata() ?: ExchangeRateMetadataEntity()
-            metaDataDao.upsertMetadata(
-                metadata.copy(
-                    //lastFetchAttemptAt = timestamp
-                )
-            )
-        }
-    }
-
     override suspend fun syncRates(
         rates: List<ExchangeRateEntity>,
         fetchedAt: Long

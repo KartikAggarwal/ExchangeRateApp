@@ -10,12 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.pay2.currencyconvertorapp.domain.model.ConversionResponse
 import androidx.compose.ui.platform.LocalLocale
+import com.pay2.currencyconvertorapp.domain.model.ConvertedAmount
 
 @Composable
 fun CurrencyConversionItem(
-    conversion: ConversionResponse
+    conversion: ConvertedAmount
 ) {
     Row(
         modifier = Modifier
@@ -27,24 +27,17 @@ fun CurrencyConversionItem(
         Column(
             modifier = Modifier.weight(1f)
         ) {
-
             Text(
                 text = conversion.currencyCode,
                 style = MaterialTheme.typography.titleMedium
             )
-
-            /*Text(
-                text = conversion.currencyName,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )*/
         }
 
         Text(
             text = String.format(
                 LocalLocale.current.platformLocale,
                 "%,.2f",
-                conversion.rate
+                conversion.amount
             ),
             style = MaterialTheme.typography.titleMedium
         )
