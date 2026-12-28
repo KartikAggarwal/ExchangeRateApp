@@ -33,6 +33,7 @@ class LocalDataRepoImpl @Inject constructor(
                 it.currencyCode
             }
             val toDelete = (localMap.keys - remoteMap.keys).toList()
+
             val toUpsert = rates.filter { remote ->
                 localMap[remote.currencyCode] != remote
             }

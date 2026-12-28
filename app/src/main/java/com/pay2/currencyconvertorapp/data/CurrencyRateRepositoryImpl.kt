@@ -52,7 +52,6 @@ class CurrencyRateRepositoryImpl @Inject constructor(
                 val metadata = localRepo.getMetadata()
                 val cachedRates = localRepo.getRates()
                 val lastSuccessfulFetchAt = metadata?.lastSuccessfulFetchAt
-
                 val isCacheValid = cachedRates.isNotEmpty() &&
                         lastSuccessfulFetchAt != null &&
                         System.currentTimeMillis() - lastSuccessfulFetchAt < CACHE_DURATION
@@ -84,10 +83,8 @@ class CurrencyRateRepositoryImpl @Inject constructor(
         return withContext(Dispatchers.IO) {
             val lastFetch = localRepo.getMetadata()
                 ?.lastSuccessfulFetchAt ?: 0L
-
             val remainingTime = CACHE_DURATION -
                     (System.currentTimeMillis() - lastFetch)
-
             if (remainingTime in 1L..CACHE_DURATION &&
                 localRepo.getRates().isNotEmpty()
             ) {

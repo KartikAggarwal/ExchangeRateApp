@@ -14,6 +14,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -34,33 +35,36 @@ class ConversionViewModel @Inject constructor(
 
     init {
         observeRates()
-        //refreshRates()
     }
 
     private fun observeRates() {
         viewModelScope.launch {
-            observeRatesUseCase().catch {
-                _uiState.value = CurrencyUiState.Error(
-                    it.message ?: "Unable to load currencies"
-                )
-            }.collect { currencies ->
-                if (currencies.isEmpty()) return@collect
-                val state =
-                    _uiState.value as? CurrencyUiState.Success ?: CurrencyUiState.Success()
-
-                val selectedCurrency = if (currencies.any {
-                        it.currencyCode == state.selectedCurrency
-                    }) {
-                    state.selectedCurrency
-                } else {
-                    currencies.first().currencyCode
-                }
-                updateConversions(
-                    state.copy(
-                        currencies = currencies, selectedCurrency = selectedCurrency
+            observeRatesUseCase()
+                .retryWhen { cause, _ ->
+                    conversionJob?.cancel()
+                    _uiState.value = CurrencyUiState.Error(
+                        cause.message ?: "Unable to load currencies"
                     )
-                )
-            }
+                    delay(2000L)
+                    true
+                }.collect { currencies ->
+                    if (currencies.isEmpty()) return@collect
+                    val state =
+                        _uiState.value as? CurrencyUiState.Success ?: CurrencyUiState.Success()
+
+                    val selectedCurrency = if (currencies.any {
+                            it.currencyCode == state.selectedCurrency
+                        }) {
+                        state.selectedCurrency
+                    } else {
+                        currencies.first().currencyCode
+                    }
+                    updateConversions(
+                        state.copy(
+                            currencies = currencies, selectedCurrency = selectedCurrency
+                        )
+                    )
+                }
         }
     }
 
@@ -101,9 +105,7 @@ class ConversionViewModel @Inject constructor(
         state: CurrencyUiState.Success
     ) {
         conversionJob?.cancel()
-
         _uiState.value = state.copy(conversions = emptyList())
-
         conversionJob = viewModelScope.launch {
             val amount = state.amount.toDoubleOrNull()
             val conversions = if (amount != null && amount.isFinite() && amount >= 0) {
