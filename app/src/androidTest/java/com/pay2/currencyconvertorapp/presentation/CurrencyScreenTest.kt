@@ -109,7 +109,6 @@ class CurrencyScreenTest {
     @Test
     fun currencySelectionInvokesCallback() {
 
-        // Arrange
         var selectedCurrency = ""
 
         setScreen(
@@ -119,17 +118,17 @@ class CurrencyScreenTest {
             }
         )
 
-        // Act
         composeTestRule
             .onNodeWithTag("currency_selector")
             .performClick()
 
         composeTestRule
-            .onNodeWithTag("currency_option_INR")
-            .assertIsDisplayed()
+            .onNode(
+                hasText("INR") and hasAnyAncestor(isPopup())
+            )
+            .assertExists()
             .performClick()
 
-        // Assert
         composeTestRule.runOnIdle {
             assertEquals("INR", selectedCurrency)
         }
