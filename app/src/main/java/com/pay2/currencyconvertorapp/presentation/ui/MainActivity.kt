@@ -13,8 +13,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.pay2.currencyconvertorapp.presentation.viewmodel.ConversionViewModel
 import com.pay2.currencyconvertorapp.ui.theme.CurrencyConvertorAppTheme
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint

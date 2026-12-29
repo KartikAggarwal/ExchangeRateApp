@@ -1,9 +1,6 @@
 package com.pay2.currencyconvertorapp.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import com.pay2.currencyconvertorapp.data.local.entities.ExchangeRateEntity
@@ -25,9 +22,6 @@ interface ExchangeRateDao {
     suspend fun upsertRates(
         rates: List<ExchangeRateEntity>
     )
-
-    @Query("DELETE FROM exchange_rates")
-    suspend fun deleteAllRates()
 
     @Query("DELETE FROM exchange_rates WHERE currencyCode IN (:currencyCodes)")
     suspend fun deleteRates(

@@ -302,9 +302,6 @@ class CurrencyRateRepositoryImplTest {
 
                 return validResponse
             }
-
-            override suspend fun getCurrencies():
-                    Map<String, String> = emptyMap()
         }
 
         val concurrentRepository = CurrencyRateRepositoryImpl(
