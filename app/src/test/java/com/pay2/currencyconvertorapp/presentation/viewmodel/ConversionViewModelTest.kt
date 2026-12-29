@@ -109,18 +109,32 @@ class ConversionViewModelTest {
         awaitSuccess()
 
         val invalidAmounts = listOf(
-            "", "abc", "-10", "NaN", "Infinity"
+            "",
+            ".",
+            "abc",
+            "-10",
+            "NaN",
+            "Infinity",
+            "100a",
+            "10.5.2"
         )
 
-        invalidAmounts.forEach { amount ->
-            viewModel.onAmountChanged(amount)
-
+        invalidAmounts.forEach { input ->
+            viewModel.onAmountChanged(input)
             runCurrent()
 
             val state = viewModel.uiState.value as CurrencyUiState.Success
-
-            assertEquals(amount, state.amount)
+            assertEquals(input, state.amount)
             assertTrue(state.conversions.isEmpty())
+            assertEquals(rates, state.currencies)
+
+            val expectedError = if (input.isEmpty() || input == ".") {
+                null
+            } else {
+                "Enter a valid amount"
+            }
+
+            assertEquals(expectedError, state.amountError)
         }
     }
 

@@ -13,7 +13,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -144,31 +143,6 @@ class ConversionViewModel @Inject constructor(
             }
         }
     }
-
-    /* private fun updateConversions(
-         state: CurrencyUiState.Success
-     ) {
-         conversionJob?.cancel()
-         _uiState.value = state.copy(conversions = emptyList())
-         conversionJob = viewModelScope.launch {
-             val amount = state.amount.toDoubleOrNull()
-             val conversions = if (amount != null && amount.isFinite() && amount >= 0) {
-                 conversionUseCase(
-                     amount = amount,
-                     selectedCurrency = state.selectedCurrency,
-                     currencies = state.currencies
-                 )
-             } else {
-                 emptyList()
-             }
-
-             ensureActive()
-
-             _uiState.value = state.copy(
-                 conversions = conversions
-             )
-         }
-     }*/
 
     private fun handleError(exception: Throwable) {
         if (_uiState.value !is CurrencyUiState.Success) {

@@ -109,26 +109,27 @@ class CurrencyScreenTest {
     @Test
     fun currencySelectionInvokesCallback() {
 
+        // Arrange
         var selectedCurrency = ""
 
         setScreen(
-            uiState = successState.copy(
-                conversions = emptyList()
-            ),
+            uiState = successState,
             onCurrencySelected = {
                 selectedCurrency = it
             }
         )
 
+        // Act
         composeTestRule
-            .onNodeWithText("USD")
+            .onNodeWithTag("currency_selector")
             .performClick()
 
         composeTestRule
-            .onNodeWithText("INR")
+            .onNodeWithTag("currency_option_INR")
             .assertIsDisplayed()
             .performClick()
 
+        // Assert
         composeTestRule.runOnIdle {
             assertEquals("INR", selectedCurrency)
         }
