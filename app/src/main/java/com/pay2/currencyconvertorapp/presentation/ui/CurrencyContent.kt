@@ -1,21 +1,12 @@
 package com.pay2.currencyconvertorapp.presentation.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -28,20 +19,37 @@ fun CurrencyContent(
     onAmountChanged: (String) -> Unit,
     onCurrencySelected: (String) -> Unit
 ) {
+
+    val conversionMap = remember(state.conversions) {
+        state.conversions.associateBy {
+            it.currencyCode
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Top
         ) {
+
             OutlinedTextField(
                 value = state.amount,
                 onValueChange = onAmountChanged,
-                label = { Text("Amount") },
+                label = {
+                    Text("Amount")
+                },
+                isError = state.amountError != null,
+                supportingText = state.amountError?.let { error ->
+                    {
+                        Text(text = error)
+                    }
+                },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal
@@ -72,12 +80,16 @@ fun CurrencyContent(
                 .weight(1f)
         ) {
             items(
-                items = state.conversions,
+                items = state.currencies,
                 key = { it.currencyCode }
-            ) { conversion ->
+            ) {conversions  ->
                 CurrencyConversionItem(
-                    conversion = conversion
+                    currencyCode = conversions.currencyCode,
+                    amount = conversionMap[
+                        conversions.currencyCode
+                    ]?.amount
                 )
+
                 HorizontalDivider()
             }
         }

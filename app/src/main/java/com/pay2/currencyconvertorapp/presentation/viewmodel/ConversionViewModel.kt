@@ -32,6 +32,7 @@ class ConversionViewModel @Inject constructor(
 
     private var conversionJob: Job? = null
     private var refreshJob: Job? = null
+    private val amountRegex = Regex("[0-9]*\\.?[0-9]*")
 
     init {
         observeRates()
@@ -39,8 +40,7 @@ class ConversionViewModel @Inject constructor(
 
     private fun observeRates() {
         viewModelScope.launch {
-            observeRatesUseCase()
-                .retryWhen { cause, _ ->
+            observeRatesUseCase().retryWhen { cause, _ ->
                     conversionJob?.cancel()
                     _uiState.value = CurrencyUiState.Error(
                         cause.message ?: "Unable to load currencies"
@@ -105,26 +105,70 @@ class ConversionViewModel @Inject constructor(
         state: CurrencyUiState.Success
     ) {
         conversionJob?.cancel()
-        _uiState.value = state.copy(conversions = emptyList())
+        if (state.amount.isEmpty() || state.amount == ".") {
+            _uiState.value = state.copy(
+                conversions = emptyList(), amountError = null
+            )
+            return
+        }
+
+        val amount = state.amount.toDoubleOrNull()
+        if (!amountRegex.matches(state.amount) || amount == null || !amount.isFinite() || amount < 0) {
+            _uiState.value = state.copy(
+                conversions = emptyList(), amountError = "Enter a valid amount"
+            )
+            return
+        }
+
+        val updatedState = state.copy(
+            conversions = emptyList(), amountError = null
+        )
+
+        _uiState.value = updatedState
         conversionJob = viewModelScope.launch {
-            val amount = state.amount.toDoubleOrNull()
-            val conversions = if (amount != null && amount.isFinite() && amount >= 0) {
-                conversionUseCase(
-                    amount = amount,
-                    selectedCurrency = state.selectedCurrency,
-                    currencies = state.currencies
-                )
-            } else {
-                emptyList()
-            }
+            val conversions = conversionUseCase(
+                amount = amount,
+                selectedCurrency = state.selectedCurrency,
+                currencies = state.currencies
+            )
 
             ensureActive()
-
-            _uiState.value = state.copy(
-                conversions = conversions
-            )
+            if (conversions.any { !it.amount.isFinite() }) {
+                _uiState.value = updatedState.copy(
+                    amountError = "Amount is too large"
+                )
+            } else {
+                _uiState.value = updatedState.copy(
+                    conversions = conversions
+                )
+            }
         }
     }
+
+    /* private fun updateConversions(
+         state: CurrencyUiState.Success
+     ) {
+         conversionJob?.cancel()
+         _uiState.value = state.copy(conversions = emptyList())
+         conversionJob = viewModelScope.launch {
+             val amount = state.amount.toDoubleOrNull()
+             val conversions = if (amount != null && amount.isFinite() && amount >= 0) {
+                 conversionUseCase(
+                     amount = amount,
+                     selectedCurrency = state.selectedCurrency,
+                     currencies = state.currencies
+                 )
+             } else {
+                 emptyList()
+             }
+
+             ensureActive()
+
+             _uiState.value = state.copy(
+                 conversions = conversions
+             )
+         }
+     }*/
 
     private fun handleError(exception: Throwable) {
         if (_uiState.value !is CurrencyUiState.Success) {

@@ -7,6 +7,7 @@ sealed interface CurrencyUiState {
     data object Loading : CurrencyUiState
     data class Success(
         val amount: String = "1",
+        val amountError: String? = null,
         val selectedCurrency: String = "USD",
         val currencies: List<ExchangeRate> = emptyList(),
         val conversions: List<ConvertedAmount> = emptyList()

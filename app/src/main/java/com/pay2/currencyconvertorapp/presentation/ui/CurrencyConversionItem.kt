@@ -1,6 +1,5 @@
 package com.pay2.currencyconvertorapp.presentation.ui
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,34 +10,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalLocale
-import com.pay2.currencyconvertorapp.domain.model.ConvertedAmount
 
 @Composable
 fun CurrencyConversionItem(
-    conversion: ConvertedAmount
+    currencyCode: String,
+    amount: Double?
 ) {
+    val locale = LocalLocale.current.platformLocale
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = conversion.currencyCode,
-                style = MaterialTheme.typography.titleMedium
-            )
-        }
+        Text(
+            text = currencyCode,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium
+        )
 
         Text(
-            text = String.format(
-                LocalLocale.current.platformLocale,
-                "%,.2f",
-                conversion.amount
-            ),
+            text = if (amount != null) {
+                String.format(locale, "%,.2f", amount)
+            } else {
+                "—"
+            },
             style = MaterialTheme.typography.titleMedium
         )
     }
